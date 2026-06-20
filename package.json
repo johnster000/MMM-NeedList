@@ -1,0 +1,11 @@
+{
+  "name": "MMM-NeedList",
+  "version": "1.0.0",
+  "description": "MagicMirror module — a shared household need/shopping list",
+  "main": "MMM-NeedList.js",
+  "keywords": ["MagicMirror", "module"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

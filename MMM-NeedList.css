@@ -1,0 +1,56 @@
+.mmm-needlist-wrapper {
+	overflow: hidden;
+	font-size: 0.92em;
+	box-sizing: border-box;
+}
+
+/* ---- Header ---- */
+.mmm-needlist-header {
+	font-size: 0.75em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: rgba(255, 255, 255, 0.45);
+	margin-bottom: 8px;
+}
+
+/* ---- Empty state ---- */
+.mmm-needlist-empty {
+	padding: 4px 0;
+}
+
+/* ---- Item list ---- */
+.mmm-needlist-items {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.mmm-needlist-item {
+	display: flex;
+	align-items: baseline;
+	padding: 4px 0;
+	min-width: 0;
+}
+
+.needlist-text {
+	color: #ccc;
+	cursor: pointer;
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	white-space: normal;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.needlist-text:hover {
+	color: #fff;
+}
+
+/* ---- Strikethrough / removing state ---- */
+.mmm-needlist-item.removing .needlist-text {
+	text-decoration: line-through;
+	color: #555;
+	transition: color 0.3s ease;
+}
