@@ -14,11 +14,9 @@ A [MagicMirror²](https://github.com/MichMich/MagicMirror) module that displays 
 
 ---
 
-## Screenshots
+## Screenshot
 
-| Mirror display | Admin — Items tab | Admin — History tab |
-|---|---|---|
-| Simple flat list in your chosen mirror region | Add items, mark got, delete | Stats + grouped completion log |
+![MMM-NeedList screenshot](screenshot.png)
 
 ---
 
