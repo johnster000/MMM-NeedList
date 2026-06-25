@@ -9,6 +9,7 @@ A [MagicMirror²](https://github.com/MichMich/MagicMirror) module that displays 
 - **Live updates** — items added in the admin appear on the mirror in real time
 - **Tap to dismiss** — click/tap an item on the mirror to start the 60-second removal countdown; tap again to cancel
 - **Admin web interface** — add, edit, complete, or delete items from any phone or browser on your local network
+- **Share / copy list** — tap **Share** on mobile to send the list to Notes, Google Keep, or any app; on desktop the button reads **Copy** and puts the list on the clipboard (one item per line)
 - **History log** — every completed item is recorded with a timestamp; browse it in the admin with daily grouping and all-time stats
 - **No user accounts needed** — single shared list for the whole household
 
@@ -113,6 +114,7 @@ Open `http://<mirror-ip>:8082` from any browser on your local network.
 - **✓ Got it** — marks the item as picked up. It's removed from the mirror and added to history.
 - **✎ Edit** — correct a typo or rename an item.
 - **✕ Remove** — silently deletes the item without logging it (use this for accidental entries).
+- **Share / Copy** — appears next to the "Current Needs" heading when the list is non-empty. On mobile browsers (Safari iOS, Chrome Android) it opens the native share sheet so you can send the list to any app. On desktop it copies the list to the clipboard. Each item is on its own line.
 
 ### History tab
 
