@@ -1,10 +1,14 @@
 {
   "name": "MMM-NeedList",
-  "version": "1.0.0",
-  "description": "MagicMirror module — a shared household need/shopping list",
+  "version": "1.1.0",
+  "description": "MagicMirror² module — a shared household need/shopping list with admin interface and share/copy export",
   "main": "MMM-NeedList.js",
-  "keywords": ["MagicMirror", "module"],
+  "keywords": ["MagicMirror", "module", "shopping", "needs", "household", "list", "admin"],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johnster000/MMM-NeedList.git"
+  },
   "dependencies": {
     "express": "^4.18.2"
   }

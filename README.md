@@ -1,6 +1,6 @@
 # MMM-NeedList
 
-A [MagicMirror²](https://github.com/MichMich/MagicMirror) module that displays a shared household need/shopping list on your mirror. Add items from any device through the built-in admin web interface — they appear on the mirror immediately. When you've picked something up, tap it on the mirror to cross it off; after 60 seconds it's removed and logged to history.
+A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module that displays a shared household need/shopping list on your mirror. Add items from any device through the built-in admin web interface — they appear on the mirror immediately. When you've picked something up, tap it on the mirror to cross it off; after 60 seconds it's removed and logged to history.
 
 ---
 
@@ -56,7 +56,7 @@ Open `~/MagicMirror/config/config.js` and add the module entry to the `modules` 
     adminPort: 8082,
     maxWidth: "300px"
   }
-}
+},
 ```
 
 ### 4. Restart MagicMirror
@@ -72,6 +72,16 @@ From any device on your local network, navigate to:
 
 ```
 http://<your-mirror-ip>:8082
+```
+
+---
+
+## Update
+
+```bash
+cd ~/MagicMirror/modules/MMM-NeedList
+git pull
+npm install
 ```
 
 ---
@@ -99,7 +109,7 @@ http://<your-mirror-ip>:8082
     maxWidth: "280px",
     title: "Need List"
   }
-}
+},
 ```
 
 ---
