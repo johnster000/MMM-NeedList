@@ -163,6 +163,32 @@ body {
   line-height: 1.6;
 }
 
+/* ── Section header row with optional action button ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+}
+.section-header:first-child { margin-top: 4px; }
+.section-header .section-label { margin: 0; }
+
+.btn-share {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(118,118,128,0.12);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: none;
+}
+.btn-share:active { opacity: 0.7; transform: scale(0.97); }
+.btn-share.confirmed { color: var(--accent); }
+
 /* ── Stats ── */
 .stats-grid {
   display: grid;
@@ -238,7 +264,10 @@ body {
       <input class="input" type="text" id="new-item-text" placeholder="e.g. Kleenex, milk, paper towels…" required autocomplete="off">
       <button class="btn btn-primary" type="submit">Add</button>
     </form>
-    <p class="section-label">Current Needs</p>
+    <div class="section-header">
+      <p class="section-label">Current Needs</p>
+      <button id="share-btn" class="btn-share">Share</button>
+    </div>
     <div id="items-container"></div>
   </div>
 
@@ -281,6 +310,45 @@ document.querySelector(".tab-bar").addEventListener("click", e => {
   if (btn) showTab(btn.dataset.tab);
 });
 
+// ── Share / copy list ────────────────────────────────────────────────
+let currentItems = [];
+
+const shareBtn = document.getElementById("share-btn");
+shareBtn.textContent = navigator.share ? "Share" : "Copy";
+
+shareBtn.addEventListener("click", async () => {
+  const text = currentItems.map(i => i.text).join("\n");
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Need List", text });
+    } catch (err) {
+      if (err.name !== "AbortError") copyToClipboard(text);
+    }
+  } else {
+    copyToClipboard(text);
+  }
+});
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  shareBtn.textContent = "Copied!";
+  shareBtn.classList.add("confirmed");
+  setTimeout(() => {
+    shareBtn.textContent = "Copy";
+    shareBtn.classList.remove("confirmed");
+  }, 1800);
+}
+
 // ── Items tab ────────────────────────────────────────────────────────
 async function loadState() {
   const state = await api("/api/state");
@@ -291,7 +359,10 @@ function renderItems(state) {
   const container = document.getElementById("items-container");
   container.innerHTML = "";
 
-  if (!state.items || state.items.length === 0) {
+  currentItems = state.items || [];
+  shareBtn.style.display = currentItems.length ? "block" : "none";
+
+  if (currentItems.length === 0) {
     container.innerHTML = '<div class="empty-state">Nothing on the list.<br>Add something above to get started.</div>';
     return;
   }
@@ -303,7 +374,7 @@ function renderItems(state) {
   const ul = document.createElement("ul");
   ul.className = "item-list";
 
-  state.items.forEach(item => {
+  currentItems.forEach(item => {
     ul.innerHTML += `
       <li class="item-row">
         <span class="item-text" id="item-text-${item.id}">${escapeHtml(item.text)}</span>
